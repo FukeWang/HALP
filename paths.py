@@ -1,23 +1,28 @@
-"""集中路径配置。所有脚本通过本模块解析数据、结果与输出目录，
-不依赖原作者机器上的绝对路径。
+"""Central path configuration.
 
-默认按包内相对布局解析：
-    <pkg>/code/          本目录
-    <pkg>/data/scd_ml_data/   SCD-ML 原始数据（4 个无扩展名 CSV）
-    <pkg>/runs/          训练输出
-    <pkg>/results/       聚合结果
+Every script resolves the data, run and result directories through this module,
+so nothing depends on the absolute paths of the original author's machine.
 
-可用环境变量覆盖：
-    HALP_DATA_DIR   数据目录
-    HALP_RUNS_DIR   训练输出目录
-    HALP_RESULTS_DIR  聚合结果目录
+Layout is detected automatically, supporting both:
+
+    <root>/code/*.py + <root>/data/scd_ml_data/     (packaged layout)
+    <root>/*.py       + <root>/data/scd_ml_data/     (repository layout)
+
+Environment variables override the defaults:
+
+    HALP_DATA_DIR      data directory
+    HALP_RUNS_DIR      training output directory
+    HALP_RESULTS_DIR   aggregated results directory
 """
 from __future__ import annotations
 
 import os
 from pathlib import Path
 
-PKG_ROOT = Path(__file__).resolve().parent.parent
+_HERE = Path(__file__).resolve().parent
+# If this file sits in a "code" subdirectory, the package root is one level up.
+# Otherwise the scripts live at the repository root.
+PKG_ROOT = _HERE.parent if _HERE.name == "code" else _HERE
 
 DATA_DIR = Path(os.environ.get("HALP_DATA_DIR", PKG_ROOT / "data" / "scd_ml_data"))
 RUNS_DIR = Path(os.environ.get("HALP_RUNS_DIR", PKG_ROOT / "runs"))
