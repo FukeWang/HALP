@@ -85,12 +85,12 @@ The main table averages ten repeated runs over seeds 667–676, each on a random
 ```bash
 # one seed, full protocol (9 cumulative stages of 30 epochs + 1 final stage of 100)
 python run_elift_scdml.py --seeds 667 --epochs 370 --final-epochs 100 --batch 32 \
-    --lr 3e-4 --curriculum --d-lift 32 --hid-p 8 --hidden 128 \
+    --lr 3e-4 --final-lr 3e-5 --curriculum --d-lift 32 --hid-p 8 --hidden 128 \
     --norm-mode step --h0-mode net --coef-mode frozen --device cuda
 
 # all ten seeds
 python run_elift_scdml.py --seeds 667-676 --epochs 370 --final-epochs 100 --batch 32 \
-    --lr 3e-4 --curriculum --d-lift 32 --hid-p 8 --hidden 128 \
+    --lr 3e-4 --final-lr 3e-5 --curriculum --d-lift 32 --hid-p 8 --hidden 128 \
     --norm-mode step --h0-mode net --coef-mode frozen --device cuda
 ```
 
@@ -128,7 +128,7 @@ remaining epochs. Checkpoints are selected on the gap-region validation set.
 
 ```bash
 python run_elift_scdml.py --seeds 667-676 --epochs 370 --final-epochs 100 --batch 32 \
-    --lr 3e-4 --curriculum --hid-p 0 --device cuda
+    --lr 3e-4 --final-lr 3e-5 --curriculum --hid-p 0 --device cuda
 ```
 
 ## Capacity sweep
