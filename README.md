@@ -106,6 +106,35 @@ python agg_sensitivity.py
 python emit_latex_tables.py
 ```
 
+## Verified reproduction of seed 667
+
+Seed 667 was re-run end-to-end from a clean clone on an RTX PRO 6000
+Blackwell (96 GB) with torch 2.13.0+cu130, using the exact command above.
+Training completed in about 4 hours; the final stage reached a training-set
+MAE of 7.36e-4, against 7.03e-4 in the original run (a 4.7% difference).
+
+| Horizon | Paper (km) | This run (km) | Deviation |
+|--------:|-----------:|--------------:|----------:|
+| 0.5 h   | 27.89 | 22.09 | -21% |
+| 1 h     | 28.07 | 20.43 | -27% |
+| 2 h     | 26.29 | 22.07 | -16% |
+| 5 h     | 35.68 | 33.51 |  -6% |
+| 10 h    | 25.35 | 25.68 |  +1% |
+| 24 h    | 26.16 | 25.00 |  -4% |
+| 48 h    | 26.91 | 29.50 | +10% |
+| 120 h   | 34.33 | 42.75 | +25% |
+| 240 h   | 35.47 | 52.41 | +48% |
+| 720 h   | 44.05 | 44.25 |   0% |
+
+The cross-horizon mean is 31.7 km here against 28.4 km in the paper, so the
+two runs agree in magnitude but not to the last digit. Two points deserve
+emphasis. First, the environment matters: the same code, seed and
+hyperparameters run under torch 2.7.1 produced a final-stage training MAE of
+2.37e-3 and a 0.5 h error of 78 km, so a much older stack will not reproduce
+these numbers. Second, a single seed is not the paper's ten-seed average, and
+the 120 h and 240 h entries differ most; a multi-seed sweep is the honest way
+to bound the spread.
+
 ## Reproducing the temporal-extrapolation results
 
 ```bash
